@@ -15,22 +15,23 @@ export default function Contact() {
     e.preventDefault();
     setStatus("sending");
 
-    emailjs.send(
-      "service_mbb0u6p",
-      "template_4a2rp57",
-      formData,
-      "v_OpxdyZbidUm7XMy"
-    )
-    .then(() => {
-      setStatus("success");
-      setFormData({ name: "", email: "", message: "" });
-      setTimeout(() => setStatus("idle"), 3000);
-    })
-    .catch((error) => {
-      console.error("EmailJS Error:", error);
-      setStatus("error");
-      setTimeout(() => setStatus("idle"), 3000);
-    });
+    emailjs
+      .send(
+        "service_mbb0u6p",
+        "template_4a2rp57",
+        formData,
+        "v_OpxdyZbidUm7XMy",
+      )
+      .then(() => {
+        setStatus("success");
+        setFormData({ name: "", email: "", message: "" });
+        setTimeout(() => setStatus("idle"), 3000);
+      })
+      .catch((error) => {
+        console.error("EmailJS Error:", error);
+        setStatus("error");
+        setTimeout(() => setStatus("idle"), 3000);
+      });
   };
 
   const handleChange = (e) => {
@@ -49,13 +50,17 @@ export default function Contact() {
           {/* Contact Form */}
           <div className="space-y-6">
             <p className="text-gray-400 leading-relaxed">
-              I'm currently looking for internship opportunities and always open to
-              discussing new projects or collaboration ideas. Feel free to reach out!
+              I'm currently looking for internship opportunities and always open
+              to discussing new projects or collaboration ideas. Feel free to
+              reach out!
             </p>
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label htmlFor="name" className="block text-sm text-gray-400 mb-2">
+                <label
+                  htmlFor="name"
+                  className="block text-sm text-gray-400 mb-2"
+                >
                   Name
                 </label>
                 <input
@@ -73,7 +78,10 @@ export default function Contact() {
               </div>
 
               <div>
-                <label htmlFor="email" className="block text-sm text-gray-400 mb-2">
+                <label
+                  htmlFor="email"
+                  className="block text-sm text-gray-400 mb-2"
+                >
                   Email
                 </label>
                 <input
@@ -91,7 +99,10 @@ export default function Contact() {
               </div>
 
               <div>
-                <label htmlFor="message" className="block text-sm text-gray-400 mb-2">
+                <label
+                  htmlFor="message"
+                  className="block text-sm text-gray-400 mb-2"
+                >
                   Message
                 </label>
                 <textarea
@@ -115,19 +126,18 @@ export default function Contact() {
                          text-white rounded-lg transition-all duration-300 
                          flex items-center justify-center gap-2 group"
               >
-                {status === "success"
-                  ? "Message Sent!"
-                  : status === "sending"
-                  ? "Sending..."
-                  : status === "error"
-                  ? "Failed, try again!"
-                  : (
-                    <>
-                      Send Message
-                      <Send className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                    </>
-                  )
-                }
+                {status === "success" ? (
+                  "Message Sent!"
+                ) : status === "sending" ? (
+                  "Sending..."
+                ) : status === "error" ? (
+                  "Failed, try again!"
+                ) : (
+                  <>
+                    Send Message
+                    <Send className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  </>
+                )}
               </button>
             </form>
           </div>
@@ -148,39 +158,37 @@ export default function Contact() {
                   className="flex items-center gap-3 text-gray-300 hover:text-emerald-400 
                            transition-colors group"
                 >
-                  <div className="p-2 bg-gray-800/50 rounded-lg group-hover:bg-emerald-500/10 
-                               border border-gray-700 group-hover:border-emerald-500/30 transition-all">
+                  <div
+                    className="p-2 bg-gray-800/50 rounded-lg group-hover:bg-emerald-500/10 
+                               border border-gray-700 group-hover:border-emerald-500/30 transition-all"
+                  >
                     <Mail className="w-5 h-5" />
                   </div>
                   <span>shreyasidutta53@gmail.com</span>
                 </a>
 
                 <a
-                  href="https://github.com"
+                  href="https://github.com/Shreyasi53"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3 text-gray-300 hover:text-emerald-400 
-                           transition-colors group"
+                  className="flex items-center gap-3 text-gray-300 hover:text-emerald-400 transition-colors group"
                 >
-                  <div className="p-2 bg-gray-800/50 rounded-lg group-hover:bg-emerald-500/10 
-                               border border-gray-700 group-hover:border-emerald-500/30 transition-all">
+                  <div className="p-2 bg-gray-800/50 rounded-lg group-hover:bg-emerald-500/10 border border-gray-700 group-hover:border-emerald-500/30 transition-all">
                     <Github className="w-5 h-5" />
                   </div>
                   <span>github.com/Shreyasi53</span>
                 </a>
 
                 <a
-                  href="https://linkedin.com"
+                  href="https://linkedin.com/in/shreyasi-duttaaa/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3 text-gray-300 hover:text-emerald-400 
-                           transition-colors group"
+                  className="flex items-center gap-3 text-gray-300 hover:text-emerald-400 transition-colors group"
                 >
-                  <div className="p-2 bg-gray-800/50 rounded-lg group-hover:bg-emerald-500/10 
-                               border border-gray-700 group-hover:border-emerald-500/30 transition-all">
+                  <div className="p-2 bg-gray-800/50 rounded-lg group-hover:bg-emerald-500/10 border border-gray-700 group-hover:border-emerald-500/30 transition-all">
                     <Linkedin className="w-5 h-5" />
                   </div>
-                  <span>linkedin.com/in/shreyasi-duttaaa/</span>
+                  <span>linkedin.com/shreyasi-dutta</span>
                 </a>
               </div>
             </div>

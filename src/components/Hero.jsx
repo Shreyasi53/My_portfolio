@@ -1,4 +1,5 @@
 import { ArrowRight, Github, Linkedin } from "lucide-react";
+import Typewriter from "typewriter-effect";
 
 export default function Hero() {
   const scrollToSection = (id) => {
@@ -14,15 +15,28 @@ export default function Hero() {
             <h1 className="text-5xl md:text-7xl tracking-tight text-white">
               Shreyasi Dutta
             </h1>
+
             <p className="text-xl md:text-2xl text-emerald-400">
-              Frontend Developer | React & Tailwind CSS
+              <Typewriter
+                options={{
+                  strings: [
+                    "Frontend Developer",
+                    "React & Tailwind CSS",
+                    "Web Development Enthusiast",
+                  ],
+                  autoStart: true,
+                  loop: true,
+                  deleteSpeed: 40,
+                  delay: 60,
+                }}
+              />
             </p>
           </div>
 
           {/* Intro */}
           <p className="text-lg md:text-xl text-gray-400 max-w-2xl leading-relaxed">
-            Computer Science Engineering student passionate about building clean, 
-            responsive web interfaces and interactive user experiences.
+            Computer Science Engineering student passionate about building
+            clean, responsive web interfaces and interactive user experiences.
           </p>
 
           {/* CTA Buttons */}

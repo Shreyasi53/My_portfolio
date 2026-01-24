@@ -19,9 +19,7 @@ export default function About() {
           </p>
           <p className="text-lg text-gray-300 leading-relaxed">
             My goal is to create web experiences that are not only visually appealing but 
-            also intuitive and accessible. I'm actively seeking internship opportunities 
-            where I can contribute to real-world projects and continue developing my skills 
-            in a professional environment.
+            also intuitive and accessible. 
           </p>
         </div>
       </div>

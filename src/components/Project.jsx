@@ -19,10 +19,10 @@ export default function Projects() {
       github: "https://github.com/sbera01/SIT-Hackathon-2025",
     },
     {
-      title: "Task Management Dashboard",
+      title: "TextUtils – Text Processing Utility",
       description:
-        "An intuitive task tracker with drag-and-drop functionality, filters, and local storage persistence.",
-      techStack: ["React", "Tailwind CSS"],
+        "A text utility tool that lets users count words, count characters, remove extra spaces, convert text cases, and copy formatted text instantly.",
+      techStack: ["React", "Tailwind CSS", "JavaScript"],
       liveDemo: "https://textutils-shreyasi.netlify.app",
       github: "https://github.com/Shreyasi53/textutils-react",
     },

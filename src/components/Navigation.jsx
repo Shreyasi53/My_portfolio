@@ -23,7 +23,6 @@ export default function Navigation() {
     { label: "About", id: "about" },
     { label: "Skills", id: "skills" },
     { label: "Projects", id: "projects" },
-    { label: "Learning", id: "experience" },
     { label: "Contact", id: "contact" },
   ];
 
@@ -37,7 +36,6 @@ export default function Navigation() {
     >
       <div className="max-w-6xl mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
-          {/* Logo */}
           <button
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             className="text-xl text-white hover:text-emerald-400 transition-colors"
@@ -45,7 +43,6 @@ export default function Navigation() {
             SD
           </button>
 
-          {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-8">
             {navItems.map((item) => (
               <button
@@ -58,7 +55,6 @@ export default function Navigation() {
             ))}
           </div>
 
-          {/* Mobile Menu Button */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             className="md:hidden p-2 text-gray-300 hover:text-emerald-400 transition-colors"
@@ -72,9 +68,8 @@ export default function Navigation() {
           </button>
         </div>
 
-        {/* Mobile Menu */}
         {isMobileMenuOpen && (
-          <div className="md:hidden mt-4 pt-4 border-t border-gray-800">
+          <div className="md:hidden mt-4 pt-4 border-t border-gray-800 bg-gray-950/95 backdrop-blur-md z-50">
             <div className="flex flex-col gap-4">
               {navItems.map((item) => (
                 <button

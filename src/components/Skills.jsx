@@ -7,6 +7,7 @@ export default function Skills() {
     { name: "Tailwind CSS", category: "Frontend" },
     { name: "Java", category: "Programming" },
     { name: "Git & GitHub", category: "Tools" },
+    { name: "C", category:"Programming"}
   ];
 
   return (
