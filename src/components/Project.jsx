@@ -11,18 +11,18 @@ export default function Projects() {
       github: "https://github.com/Shreyasi53/spotify_react_clone",
     },
     {
-      title: "Responsive Portfolio Website",
+      title: "Explore NB – Travel Guide for North Bengal",
       description:
-        "A clean and modern portfolio template showcasing projects and skills with smooth animations and mobile-first design.",
-      techStack: ["React", "Tailwind CSS", "Motion"],
-      liveDemo: "#",
-      github: "#",
+        "Explore NB is an AI-powered travel guide built in 24 hours during our college hackathon Hack-A-Verse. The platform helps travelers discover places, routes, food spots, and cultural highlights across North Bengal using a clean and interactive UI.",
+      techStack: ["HTML", "CSS", "JavaScript"],
+      liveDemo: "https://explorenb.netlify.app/",
+      github: "https://github.com/sbera01/SIT-Hackathon-2025",
     },
     {
       title: "Task Management Dashboard",
       description:
         "An intuitive task tracker with drag-and-drop functionality, filters, and local storage persistence.",
-      techStack: ["React", "Tailwind CSS", "React DnD"],
+      techStack: ["React", "Tailwind CSS"],
       liveDemo: "https://textutils-shreyasi.netlify.app",
       github: "https://github.com/Shreyasi53/textutils-react",
     },
