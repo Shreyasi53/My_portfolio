@@ -7,16 +7,15 @@ export default function Hero() {
   };
 
   return (
-    <section className="min-h-screen flex items-center justify-center px-6 py-20">
+    <section className="min-h-screen flex items-start justify-center px-6 py-24">
       <div className="max-w-4xl w-full">
         <div className="space-y-8">
-          {/* Name and Title */}
           <div className="space-y-4">
             <h1 className="text-5xl md:text-7xl tracking-tight text-white">
               Shreyasi Dutta
             </h1>
 
-            <p className="text-xl md:text-2xl text-emerald-400">
+            <div className="text-xl md:text-2xl text-emerald-400">
               <Typewriter
                 options={{
                   strings: [
@@ -30,16 +29,14 @@ export default function Hero() {
                   delay: 60,
                 }}
               />
-            </p>
+            </div>
           </div>
 
-          {/* Intro */}
           <p className="text-lg md:text-xl text-gray-400 max-w-2xl leading-relaxed">
             Computer Science Engineering student passionate about building
             clean, responsive web interfaces and interactive user experiences.
           </p>
 
-          {/* CTA Buttons */}
           <div className="flex flex-wrap gap-4">
             <button
               onClick={() => scrollToSection("projects")}
