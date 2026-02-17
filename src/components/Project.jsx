@@ -19,6 +19,14 @@ export default function Projects() {
       github: "https://github.com/sbera01/SIT-Hackathon-2025",
     },
     {
+      title: "Attendify – QR Based Attendance System",
+      description:
+        "A smart attendance management system where teachers generate QR-based sessions and students mark attendance by scanning QR. Includes GPS validation, anti-cheating tab detection, real-time session control, and Excel export for attendance reports.",
+      techStack: ["React", "Tailwind CSS", "Firebase", "React Native WebView"],
+      liveDemo: "https://attendance-systemmm.netlify.app/",
+      github: "https://github.com/Shreyasi53/AttendanceSystem",
+    },
+    {
       title: "TextUtils – Text Processing Utility",
       description:
         "A text utility tool that lets users count words, count characters, remove extra spaces, convert text cases, and copy formatted text instantly.",
