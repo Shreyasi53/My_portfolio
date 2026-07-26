@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Mail, Github, Linkedin, Send } from "lucide-react";
-import emailjs from "emailjs-com";
+import axios from "axios";
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -11,27 +11,21 @@ export default function Contact() {
 
   const [status, setStatus] = useState("idle");
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async(e) => {
     e.preventDefault();
     setStatus("sending");
 
-    emailjs
-      .send(
-        "service_mbb0u6p",
-        "template_4a2rp57",
-        formData,
-        "v_OpxdyZbidUm7XMy",
-      )
-      .then(() => {
-        setStatus("success");
-        setFormData({ name: "", email: "", message: "" });
-        setTimeout(() => setStatus("idle"), 3000);
-      })
-      .catch((error) => {
-        console.error("EmailJS Error:", error);
-        setStatus("error");
-        setTimeout(() => setStatus("idle"), 3000);
-      });
+    try{
+      const response = await axios.post("http://localhost:5000/api/contact", formData);
+      console.log(response.data);
+      setStatus("success");
+      setFormData({ name: "", email: "", message: "" });
+      setTimeout(() => setStatus("idle"), 3000);
+    } catch (error) {
+      console.error("Error sending message:", error);
+      setStatus("error");
+      setTimeout(() => setStatus("idle"), 3000);
+    }
   };
 
   const handleChange = (e) => {
