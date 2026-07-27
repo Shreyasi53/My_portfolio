@@ -1,16 +1,20 @@
 import Contact from "../models/contact.model.js";
+import sendEmail from "../utils/sendEmail.js";
+import { validationResult } from "express-validator";
 
 export const createContact = async (req, res) => {
-  try {
-    const { name, email, message } = req.body;
+  console.log("Request Body:", req.body);
+    try {
+    const errors = validationResult(req);
 
-    // Basic Validation
-    if (!name || !email || !message) {
+    if (!errors.isEmpty()) {
       return res.status(400).json({
         success: false,
-        message: "All fields are required.",
+        errors: errors.array(),
       });
     }
+
+    const { name, email, message } = req.body;
 
     const contact = await Contact.create({
       name,
@@ -18,9 +22,15 @@ export const createContact = async (req, res) => {
       message,
     });
 
+    await sendEmail({
+      name,
+      email,
+      message,
+    });
+
     res.status(201).json({
       success: true,
-      message: "Message saved successfully!",
+      message: "Message sent successfully!",
       data: contact,
     });
   } catch (error) {

@@ -5,6 +5,8 @@ import connectDB from "./config/db.js";
 import contactRouter from "./routes/contact.router.js";
 
 dotenv.config();
+console.log("EMAIL_USER:", process.env.EMAIL_USER);
+console.log("EMAIL_PASS length:", process.env.EMAIL_PASS?.length);
 await connectDB();
 
 const app = express();
