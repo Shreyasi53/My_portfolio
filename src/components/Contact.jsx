@@ -11,12 +11,15 @@ export default function Contact() {
 
   const [status, setStatus] = useState("idle");
 
-  const handleSubmit = async(e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setStatus("sending");
 
-    try{
-      const response = await axios.post("http://localhost:5000/api/contact", formData);
+    try {
+      const response = await axios.post(
+        `${import.meta.env.VITE_API_URL}/contact`,
+        formData,
+      );
       console.log(response.data);
       setStatus("success");
       setFormData({ name: "", email: "", message: "" });
@@ -148,7 +151,7 @@ export default function Contact() {
 
               <div className="space-y-4">
                 <a
-                  href="mailto:shreyasi.dutta@example.com"
+                  href="mailto:shreyasi.dutta53@gmail.com"
                   className="flex items-center gap-3 text-gray-300 hover:text-emerald-400 
                            transition-colors group"
                 >

@@ -11,7 +11,6 @@ const transporter = nodemailer.createTransport({
   },
 });
 await transporter.verify();
-console.log("SMTP connection successful!");
 
 const sendEmail = async ({ name, email, message }) => {
   await transporter.sendMail({

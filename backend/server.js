@@ -5,15 +5,21 @@ import connectDB from "./config/db.js";
 import contactRouter from "./routes/contact.router.js";
 
 dotenv.config();
-console.log("EMAIL_USER:", process.env.EMAIL_USER);
-console.log("EMAIL_PASS length:", process.env.EMAIL_PASS?.length);
+
 await connectDB();
 
 const app = express();
 const PORT = process.env.PORT || 5000;
 
 // Middleware
-app.use(cors());
+app.use(
+  cors({
+    origin: [
+      "http://localhost:5173",
+      "https://shreyasidutta.netlify.app",
+    ],
+  })
+);
 app.use(express.json());
 
 // Home Route
