@@ -4,7 +4,7 @@ import { validationResult } from "express-validator";
 
 export const createContact = async (req, res) => {
   console.log("Request Body:", req.body);
-    try {
+  try {
     const errors = validationResult(req);
 
     if (!errors.isEmpty()) {
@@ -22,11 +22,23 @@ export const createContact = async (req, res) => {
       message,
     });
 
+    console.log("Saving to MongoDB...");
+    const contact = await Contact.create({
+      name,
+      email,
+      message,
+    });
+
+    console.log("MongoDB saved.");
+
+    console.log("Sending email...");
     await sendEmail({
       name,
       email,
       message,
     });
+
+    console.log("Email sent.");
 
     res.status(201).json({
       success: true,
