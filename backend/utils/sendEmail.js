@@ -25,23 +25,21 @@ const transporter = nodemailer.createTransport({
 const sendEmail = async ({ name, email, message }) => {
   console.log("Calling sendMail...");
 
-  await transporter.sendMail({
+  const info = await transporter.sendMail({
     from: process.env.EMAIL_USER,
     to: process.env.EMAIL_USER,
     subject: `New Contact Form Submission from ${name}`,
-
     html: `
       <h2>New Contact Form Submission</h2>
-
       <p><strong>Name:</strong> ${name}</p>
       <p><strong>Email:</strong> ${email}</p>
-
       <p><strong>Message:</strong></p>
       <p>${message}</p>
     `,
   });
 
-  console.log("sendMail finished.");
+  console.log("Email sent!");
+  console.log(info);
 };
 
 export default sendEmail;

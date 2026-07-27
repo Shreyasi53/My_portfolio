@@ -28,12 +28,11 @@ export const createContact = async (req, res) => {
 
     console.log("MongoDB saved.");
 
-    // TEMPORARILY DISABLED
-    // await sendEmail({
-    //   name,
-    //   email,
-    //   message,
-    // });
+    await sendEmail({
+      name,
+      email,
+      message,
+    });
 
     console.log("Returning response...");
 
