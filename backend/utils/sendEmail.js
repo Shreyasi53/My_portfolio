@@ -13,6 +13,8 @@ const transporter = nodemailer.createTransport({
     pass: process.env.EMAIL_PASS,
   },
 
+  family: 4, // Use IPv4 to avoid potential IPv6 issues
+
   connectionTimeout: 10000,
   greetingTimeout: 10000,
   socketTimeout: 10000,
