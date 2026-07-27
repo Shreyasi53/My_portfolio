@@ -10,41 +10,50 @@ export default function Contact() {
   });
 
   const [status, setStatus] = useState("idle");
+  const [errorMessage, setErrorMessage] = useState("");
 
- const handleSubmit = async (e) => {
-  e.preventDefault();
+  const handleSubmit = async (e) => {
+    e.preventDefault();
 
-  setStatus("sending");
+    setStatus("sending");
+    setErrorMessage("");
 
-  try {
-    const response = await axios.post(
-      `${import.meta.env.VITE_API_URL}/contact`,
-      formData
-    );
+    try {
+      const response = await axios.post(
+        `${import.meta.env.VITE_API_URL}/contact`,
+        formData,
+      );
 
-    console.log(response.data);
+      console.log(response.data);
 
-    setStatus("success");
+      setStatus("success");
 
-    setFormData({
-      name: "",
-      email: "",
-      message: "",
-    });
+      setFormData({
+        name: "",
+        email: "",
+        message: "",
+      });
 
-    setTimeout(() => {
-      setStatus("idle");
-    }, 3000);
-  } catch (error) {
-    console.error(error);
+      setTimeout(() => {
+        setStatus("idle");
+      }, 3000);
+    } catch (error) {
+      console.error(error);
 
-    setStatus("error");
+      if (error.response?.data?.errors?.length > 0) {
+        setErrorMessage(error.response.data.errors[0].msg);
+      } else {
+        setErrorMessage("Something went wrong. Please try again.");
+      }
 
-    setTimeout(() => {
-      setStatus("idle");
-    }, 3000);
-  }
-};
+      setStatus("error");
+
+      setTimeout(() => {
+        setStatus("idle");
+        setErrorMessage("");
+      }, 4000);
+    }
+  };
 
   const handleChange = (e) => {
     setFormData({
@@ -151,6 +160,9 @@ export default function Contact() {
                   </>
                 )}
               </button>
+              {errorMessage && (
+                <p className="mt-3 text-sm text-red-400">{errorMessage}</p>
+              )}
             </form>
           </div>
 
