@@ -6,18 +6,30 @@ import nodemailer from "nodemailer";
 const transporter = nodemailer.createTransport({
   host: "smtp.gmail.com",
   port: 587,
-  secure: false, // true only for 465
+  secure: false,
+
   auth: {
     user: process.env.EMAIL_USER,
     pass: process.env.EMAIL_PASS,
   },
+
+  connectionTimeout: 10000,
+  greetingTimeout: 10000,
+  socketTimeout: 10000,
+
+  tls: {
+    rejectUnauthorized: false,
+  },
 });
 
 const sendEmail = async ({ name, email, message }) => {
+  console.log("Calling sendMail...");
+
   await transporter.sendMail({
     from: process.env.EMAIL_USER,
     to: process.env.EMAIL_USER,
     subject: `New Contact Form Submission from ${name}`,
+
     html: `
       <h2>New Contact Form Submission</h2>
 
@@ -28,6 +40,8 @@ const sendEmail = async ({ name, email, message }) => {
       <p>${message}</p>
     `,
   });
+
+  console.log("sendMail finished.");
 };
 
 export default sendEmail;

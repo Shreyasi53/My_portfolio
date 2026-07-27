@@ -3,7 +3,8 @@ import sendEmail from "../utils/sendEmail.js";
 import { validationResult } from "express-validator";
 
 export const createContact = async (req, res) => {
-  console.log("Request Body:", req.body);
+  console.log("========== NEW REQUEST ==========");
+  console.log(req.body);
 
   try {
     const errors = validationResult(req);
@@ -27,25 +28,33 @@ export const createContact = async (req, res) => {
 
     console.log("MongoDB saved.");
 
-    console.log("Sending email...");
+    try {
+      console.log("Sending email...");
 
-    await sendEmail({
-      name,
-      email,
-      message,
-    });
+      await sendEmail({
+        name,
+        email,
+        message,
+      });
 
-    console.log("Email sent.");
+      console.log("Email sent successfully.");
+    } catch (emailError) {
+      console.error("Email failed:");
+      console.error(emailError.message);
 
-    res.status(201).json({
+      // We don't stop the request if email fails.
+    }
+
+    return res.status(201).json({
       success: true,
-      message: "Message sent successfully!",
+      message: "Message received successfully.",
       data: contact,
     });
   } catch (error) {
-    console.error("Contact Error:", error);
+    console.error("Controller Error:");
+    console.error(error);
 
-    res.status(500).json({
+    return res.status(500).json({
       success: false,
       message: "Internal Server Error",
     });

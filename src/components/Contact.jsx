@@ -11,25 +11,40 @@ export default function Contact() {
 
   const [status, setStatus] = useState("idle");
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setStatus("sending");
+ const handleSubmit = async (e) => {
+  e.preventDefault();
 
-    try {
-      const response = await axios.post(
-        `${import.meta.env.VITE_API_URL}/contact`,
-        formData,
-      );
-      console.log(response.data);
-      setStatus("success");
-      setFormData({ name: "", email: "", message: "" });
-      setTimeout(() => setStatus("idle"), 3000);
-    } catch (error) {
-      console.error("Error sending message:", error);
-      setStatus("error");
-      setTimeout(() => setStatus("idle"), 3000);
-    }
-  };
+  setStatus("sending");
+
+  try {
+    const response = await axios.post(
+      `${import.meta.env.VITE_API_URL}/contact`,
+      formData
+    );
+
+    console.log(response.data);
+
+    setStatus("success");
+
+    setFormData({
+      name: "",
+      email: "",
+      message: "",
+    });
+
+    setTimeout(() => {
+      setStatus("idle");
+    }, 3000);
+  } catch (error) {
+    console.error(error);
+
+    setStatus("error");
+
+    setTimeout(() => {
+      setStatus("idle");
+    }, 3000);
+  }
+};
 
   const handleChange = (e) => {
     setFormData({
