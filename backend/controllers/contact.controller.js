@@ -28,22 +28,14 @@ export const createContact = async (req, res) => {
 
     console.log("MongoDB saved.");
 
-    try {
-      console.log("Sending email...");
+    // TEMPORARILY DISABLED
+    // await sendEmail({
+    //   name,
+    //   email,
+    //   message,
+    // });
 
-      await sendEmail({
-        name,
-        email,
-        message,
-      });
-
-      console.log("Email sent successfully.");
-    } catch (emailError) {
-      console.error("Email failed:");
-      console.error(emailError.message);
-
-      // We don't stop the request if email fails.
-    }
+    console.log("Returning response...");
 
     return res.status(201).json({
       success: true,
