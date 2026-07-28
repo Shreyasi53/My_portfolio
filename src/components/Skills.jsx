@@ -1,14 +1,20 @@
 export default function Skills() {
   const skills = [
-    { name: "HTML", category: "Frontend" },
-    { name: "CSS", category: "Frontend" },
-    { name: "JavaScript", category: "Frontend" },
-    { name: "React", category: "Frontend" },
-    { name: "Tailwind CSS", category: "Frontend" },
-    { name: "Java", category: "Programming" },
-    { name: "Git & GitHub", category: "Tools" },
-    { name: "C", category:"Programming"}
-  ];
+  { name: "HTML", category: "Frontend" },
+  { name: "CSS", category: "Frontend" },
+  { name: "JavaScript", category: "Frontend" },
+  { name: "React", category: "Frontend" },
+  { name: "Tailwind CSS", category: "Frontend" },
+
+  { name: "Node.js", category: "Backend" },
+  { name: "Express.js", category: "Backend" },
+  { name: "MongoDB", category: "Database" },
+
+  { name: "Java", category: "Programming" },
+  { name: "C", category: "Programming" },
+
+  { name: "Git & GitHub", category: "Tools" },
+];
 
   return (
     <section id="skills" className="px-6 py-20">
