@@ -2,7 +2,7 @@
 A full-stack portfolio website built with React, Tailwind CSS, Node.js, Express.js, MongoDB, and Resend. It showcases my projects, skills, and provides a fully functional contact form that stores messages in MongoDB and sends email notifications.
 
 ## Live Demo
-🔗 https://your-netlify-url.netlify.app
+🔗 https://shreyasidutta.netlify.app/
 ---
 
 ## Features
