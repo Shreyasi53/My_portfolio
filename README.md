@@ -1,16 +1,85 @@
-# React + Vite
+# Personal Portfolio
+A full-stack portfolio website built with React, Tailwind CSS, Node.js, Express.js, MongoDB, and Resend. It showcases my projects, skills, and provides a fully functional contact form that stores messages in MongoDB and sends email notifications.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Live Demo
+🔗 https://your-netlify-url.netlify.app
+---
 
-Currently, two official plugins are available:
+## Features
+- Responsive design for desktop and mobile
+- Modern UI built with Tailwind CSS
+- Projects showcase
+- Skills section
+- About Me section
+- Contact form with backend integration
+- Server-side form validation
+- Stores contact messages in MongoDB Atlas
+- Sends email notifications using Resend
+- Error handling and user-friendly feedback
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+##  Tech Stack
+### Frontend
+- React
+- Vite
+- Tailwind CSS
+- Axios
+- Lucide React
+### Backend
+- Node.js
+- Express.js
+- MongoDB Atlas
+- Mongoose
+- Resend
+- Express Validator
+- CORS
+- Dotenv
+---
 
-## React Compiler
+## Project Structure
+```
+portfolio/
+│
+├── frontend/
+│   ├── src/
+│   ├── public/
+│   └── package.json
+│
+├── backend/
+│   ├── config/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── utils/
+│   ├── server.js
+│   └── package.json
+│
+└── README.md
+```
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+##  Contact Form Workflow
 
-## Expanding the ESLint configuration
+```
+User
+   │
+   ▼
+React Frontend
+   │
+Axios Request
+   │
+   ▼
+Express API
+   │
+Validation
+   │
+   ├────────► MongoDB Atlas
+   │
+   └────────► Resend Email Service
+                │
+                ▼
+          Email Notification
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+
