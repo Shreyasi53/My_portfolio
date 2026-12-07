@@ -25,12 +25,10 @@ router.post('/', contactLimiter, async (req, res, next) => {
       userAgent: (req.get('user-agent') || '').slice(0, 300),
     });
 
-    // Non-blocking email notification; failure must not fail the saved submission
-    try {
-      await sendContactNotification(data);
-    } catch (mailErr) {
+    // Fire-and-forget email notification so slow/blocked SMTP never stalls the response
+    sendContactNotification(data).catch((mailErr) => {
       console.error('Failed to send contact email notification:', mailErr.message);
-    }
+    });
 
     return res.status(201).json({
       ok: true,
