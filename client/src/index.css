@@ -53,11 +53,6 @@
     transition: background-color 200ms ease, color 200ms ease;
   }
 
-  ::selection {
-    background-color: var(--accent);
-    color: #F3EFE7;
-  }
-
   :focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
