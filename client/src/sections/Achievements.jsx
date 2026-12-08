@@ -88,7 +88,7 @@ const ACHIEVEMENTS = [
     date: '04/04/25',
     sortDate: '2025-04-04',
     hackathon: 'Hack-A-Verse · First-Year Hackathon',
-    result: 'Beginner Champion',
+    result: "Beginner's Champion",
     team: 'The Black Pearl',
     projectName: 'Explore NB – Travel Guide for North Bengal',
     summary:
