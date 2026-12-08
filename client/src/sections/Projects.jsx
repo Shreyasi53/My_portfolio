@@ -12,6 +12,15 @@ const PROJECTS = [
     demoUrl: 'https://attendance-systemmm.netlify.app/',
     githubUrl: 'https://github.com/Shreyasi53/AttendanceSystem',
   },
+  {
+    id: 'credence',
+    name: 'Credence – Signed Document Verification',
+    description:
+      'A verification platform for digitally signed certificates and government documents backed by a tamper-evident audit trail, supporting single-record verification, issuance, bulk upload, and inspection.',
+    stack: ['Node.js', 'PostgreSQL'],
+    demoUrl: 'https://web-credence.vercel.app/',
+    githubUrl: 'https://github.com/Shreyasi53/credence',
+  },
 ];
 
 export function Projects() {

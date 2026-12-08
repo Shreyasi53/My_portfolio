@@ -1,5 +1,11 @@
 import { useState } from 'react';
-import { FaEnvelope, FaLocationDot, FaPaperPlane } from 'react-icons/fa6';
+import {
+  FaEnvelope,
+  FaGithub,
+  FaLinkedin,
+  FaLocationDot,
+  FaPaperPlane,
+} from 'react-icons/fa6';
 import { sendContactMessage } from '../lib/api';
 import { SectionShell } from '../components/SectionShell';
 import { Reveal } from '../components/Reveal';
@@ -147,22 +153,26 @@ export function Contact() {
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-rule flex gap-5 font-mono text-xs uppercase tracking-[0.08em]">
+              <div className="pt-4 border-t border-rule flex items-center gap-5">
                 <a
                   href="https://github.com/Shreyasi53"
                   target="_blank"
                   rel="noreferrer"
-                  className="editorial-link text-muted hover:text-accent transition-colors"
+                  aria-label="GitHub"
+                  title="GitHub"
+                  className="text-muted hover:text-accent transition-colors"
                 >
-                  GitHub ↗
+                  <FaGithub aria-hidden="true" className="h-[18px] w-[18px]" />
                 </a>
                 <a
                   href="https://www.linkedin.com/in/shreyasi-duttaaa/"
                   target="_blank"
                   rel="noreferrer"
-                  className="editorial-link text-muted hover:text-accent transition-colors"
+                  aria-label="LinkedIn"
+                  title="LinkedIn"
+                  className="text-muted hover:text-accent transition-colors"
                 >
-                  LinkedIn ↗
+                  <FaLinkedin aria-hidden="true" className="h-[18px] w-[18px]" />
                 </a>
               </div>
             </div>
