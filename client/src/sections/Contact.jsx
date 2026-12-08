@@ -217,7 +217,7 @@ export function Contact() {
                   aria-invalid={Boolean(errors.name)}
                   aria-describedby={errors.name ? 'error-name' : undefined}
                   placeholder="Your name"
-                  className="w-full border border-rule bg-paper/70 px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/60 focus:border-accent"
+                  className="w-full border border-rule bg-paper/70 px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/60 focus:border-accent focus:outline-none"
                 />
                 {errors.name ? (
                   <p id="error-name" className="mt-1 font-mono text-[11px] text-accent">
@@ -244,7 +244,7 @@ export function Contact() {
                   aria-invalid={Boolean(errors.email)}
                   aria-describedby={errors.email ? 'error-email' : undefined}
                   placeholder="you@example.com"
-                  className="w-full border border-rule bg-paper/70 px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/60 focus:border-accent"
+                  className="w-full border border-rule bg-paper/70 px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/60 focus:border-accent focus:outline-none"
                 />
                 {errors.email ? (
                   <p id="error-email" className="mt-1 font-mono text-[11px] text-accent">
@@ -271,7 +271,7 @@ export function Contact() {
                 aria-invalid={Boolean(errors.subject)}
                 aria-describedby={errors.subject ? 'error-subject' : undefined}
                 placeholder="Internship / Collaboration / Hello"
-                className="w-full border border-rule bg-paper/70 px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/60 focus:border-accent"
+                className="w-full border border-rule bg-paper/70 px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/60 focus:border-accent focus:outline-none"
               />
               {errors.subject ? (
                 <p id="error-subject" className="mt-1 font-mono text-[11px] text-accent">
@@ -298,7 +298,7 @@ export function Contact() {
                 aria-invalid={Boolean(errors.message)}
                 aria-describedby={errors.message ? 'error-message' : undefined}
                 placeholder="Write a short note..."
-                className="w-full border border-rule bg-paper/70 px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/60 focus:border-accent resize-y"
+                className="w-full border border-rule bg-paper/70 px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/60 focus:border-accent focus:outline-none resize-y"
               />
               {errors.message ? (
                 <p id="error-message" className="mt-1 font-mono text-[11px] text-accent">
