@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { FaMoon, FaSun } from 'react-icons/fa6';
 
 const NAV_LINKS = [
   { id: 'about', label: 'About' },
@@ -65,9 +66,14 @@ export function Navbar({ activeId, theme, onToggleTheme }) {
             type="button"
             onClick={onToggleTheme}
             aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
-            className="font-mono text-xs uppercase tracking-[0.1em] text-muted hover:text-ink transition-colors cursor-pointer"
+            title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+            className="text-muted hover:text-accent transition-colors cursor-pointer p-1"
           >
-            {theme === 'dark' ? 'Light' : 'Dark'}
+            {theme === 'dark' ? (
+              <FaSun aria-hidden="true" className="h-4 w-4" />
+            ) : (
+              <FaMoon aria-hidden="true" className="h-4 w-4" />
+            )}
           </button>
         </div>
 
@@ -77,9 +83,14 @@ export function Navbar({ activeId, theme, onToggleTheme }) {
             type="button"
             onClick={onToggleTheme}
             aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
-            className="font-mono text-xs uppercase tracking-[0.1em] text-muted hover:text-ink cursor-pointer"
+            title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+            className="text-muted hover:text-accent transition-colors cursor-pointer p-1"
           >
-            {theme === 'dark' ? 'Light' : 'Dark'}
+            {theme === 'dark' ? (
+              <FaSun aria-hidden="true" className="h-4 w-4" />
+            ) : (
+              <FaMoon aria-hidden="true" className="h-4 w-4" />
+            )}
           </button>
 
           <button

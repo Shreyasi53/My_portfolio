@@ -8,7 +8,7 @@
       name="description"
       content="Portfolio of Shreyasi Dutta, 3rd-year B.Tech CSE student at Siliguri Institute of Technology. MERN stack, PostgreSQL, Java DSA, and hackathon builds."
     />
-    <meta name="theme-color" content="#F3EFE7" />
+    <meta name="theme-color" content="#111009" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -34,8 +34,7 @@
       (function () {
         try {
           var stored = localStorage.getItem('theme');
-          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-          var theme = stored === 'dark' || stored === 'light' ? stored : prefersDark ? 'dark' : 'light';
+          var theme = stored === 'light' ? 'light' : 'dark';
           if (theme === 'dark') {
             document.documentElement.classList.add('dark');
           }
