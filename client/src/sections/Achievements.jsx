@@ -32,8 +32,9 @@ const ACHIEVEMENTS = [
     summary:
       'Unified log processing framework for ingesting, parsing, normalizing, validating, enriching, and monitoring security and infrastructure logs with Node.js, Elasticsearch, Kibana, and AI-assisted parser generation.',
     stack: ['Node.js', 'Express', 'Elasticsearch', 'Kibana'],
-    image: '',
+    image: '/achievements/loki.png',
     imageAlt: 'Loki log processing framework screenshot',
+    imageContain: true,
     links: {
       docs: 'https://loki.devloper.xyz/',
       github: 'https://github.com/Shreyasi53/Loki',
